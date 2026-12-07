@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercado Central - Página Principal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>Mercado Central</span>
+            </div>
+            <nav class="nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#video">Presentación</a>
+                <a href="#carrusel">Galería</a>
+                <a href="#comercios">Comercios</a>
+                <a href="#mapa">Ubicación</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenido al Mercado Central</h1>
+            <p>El lugar donde encontrarás los mejores productos frescos, comercios locales y una experiencia única.</p>
+            <a href="#video" class="btn-primary">Ver presentación</a>
+        </div>
+    </section>
+
+    <!-- 1. Vídeo -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <h2 class="section-title">Presentación del Mercado</h2>
+            <p class="section-subtitle">Conoce nuestras instalaciones y los comercios que nos acompañan</p>
+            <div class="video-wrapper">
+                <video id="Video Presentacion.mp4" controls poster="Video Presentacion.mp4" preload="metadata">
+                    <source src="Video Presentacion.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de vídeo.
+                </video>
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Coloca tu vídeo de presentación en:<br><code>assets/videos/presentacion-mercado.mp4</code></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.4 Carrusel -->
+    <section id="carrusel" class="carousel-section">
+        <div class="container">
+            <h2 class="section-title">Galería del Mercado</h2>
+            <p class="section-subtitle">Instalaciones, puestos y ambiente</p>
+            <div class="carousel" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide"><div class="slide-content slide-1"><div class="slide-overlay"><h3>Fachada Principal</h3><p>Entrada principal del mercado</p></div></div></div>
+                    <div class="carousel-slide"><div class="slide-content slide-2"><div class="slide-overlay"><h3>Pasillos Internos</h3><p>Amplios corredores con productos frescos</p></div></div></div>
+                    <div class="carousel-slide"><div class="slide-content slide-3"><div class="slide-overlay"><h3>Zona de Comercios</h3><p>Diversidad de puestos y locales</p></div></div></div>
+                    <div class="carousel-slide"><div class="slide-content slide-4"><div class="slide-overlay"><h3>Área de Comidas</h3><p>Restaurantes y puestos de comida típica</p></div></div></div>
+                    <div class="carousel-slide"><div class="slide-content slide-5"><div class="slide-overlay"><h3>Productos Frescos</h3><p>Frutas, verduras y productos locales</p></div></div></div>
+                </div>
+                <button class="carousel-btn prev" id="prevBtn" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Comercios -->
+    <section id="comercios" class="comercios-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Comercios</h2>
+            <p class="section-subtitle">Más de 40 locales a tu servicio. Filtra por categoría o explora todos.</p>
+
+            <div class="filtros-categorias" id="filtrosCategorias">
+                <button class="filtro-btn active" data-categoria="todas">Todas</button>
+            </div>
+
+            <div class="categorias-grid" id="categoriasGrid"></div>
+
+            <div class="locales-container" id="localesContainer" style="display: none;">
+                <button class="btn-volver-categorias" id="btnVolverCategorias">
+                    <i class="fas fa-arrow-left"></i> Volver a categorías
+                </button>
+                <h3 class="locales-titulo" id="localesTitulo"></h3>
+                <div class="locales-grid" id="localesGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de productos -->
+    <div class="modal-overlay" id="modalProductos">
+        <div class="modal-contenido">
+            <button class="modal-cerrar" id="modalCerrar">&times;</button>
+            <div class="modal-header">
+                <img id="modalImagen" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modalNombre"></h3>
+                    <p id="modalLocal"></p>
+                    <p id="modalTelefono"></p>
+                </div>
+            </div>
+            <h4>Productos y precios</h4>
+            <div class="productos-grid" id="productosGrid"></div>
+        </div>
+    </div>
+
+    <!-- 2. Mapa -->
+    <section id="mapa" class="map-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <p class="section-subtitle">Encuéntranos fácilmente</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661494848!2d-99.133208!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f92d2e0a0a0b%3A0x0!2sZ%C3%B3calo%2C%20Centro%20Hist%C3%B3rico%2C%20Ciudad%20de%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación del Mercado Central">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Contacto -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contacto e Información</h2>
+            <p class="section-subtitle">Estamos para servirte</p>
+            <div class="contact-grid">
+                <div class="contact-card" id="whatsappCard">
+                    <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                    <h3>WhatsApp</h3>
+                    <p>Chatea con nosotros</p>
+                    <button class="btn-contact" id="btnWhatsApp"><i class="fab fa-whatsapp"></i> Enviar mensaje</button>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon location"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Ubicación</h3>
+                    <p>Av. Principal #123<br>Centro, Ciudad</p>
+                    <a href="#mapa" class="btn-contact"><i class="fas fa-map"></i> Ver mapa</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon hours"><i class="fas fa-clock"></i></div>
+                    <h3>Horarios</h3>
+                    <p>Lunes a Sábado: 7:00 - 19:00<br>Domingo: 8:00 - 15:00</p>
+                    <span class="status-badge" id="statusHorario">Abierto ahora</span>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon phone"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Teléfono</h3>
+                    <p>+52 55 1234 5678</p>
+                    <a href="tel:+525512345678" class="btn-contact"><i class="fas fa-phone"></i> Llamar</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                    <h3>Correo</h3>
+                    <p>info@mercadocentral.com</p>
+                    <a href="mailto:info@mercadocentral.com" class="btn-contact"><i class="fas fa-paper-plane"></i> Enviar email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mercado Central. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button id="btnVolverArriba" class="btn-top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Mensajes automáticos -->
+    <div id="mensajesAutomaticos" class="mensajes-container"></div>
+
+    <script src="js/comercios.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
